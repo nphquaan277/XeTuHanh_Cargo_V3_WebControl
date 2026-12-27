@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Đi Dây, Mạch Hàn Perfboard 7×9 cm & Sơ Đồ Chân — Cargo V3</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #0b1120;
+      --card: #111827;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --border: #273449;
+      --primary: #06b6d4;
+      --primary-foreground: #04131c;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="max-w-6xl mx-auto p-4 sm:p-6 space-y-5">
+    <!-- Header -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold">Atlas Sơ Đồ Đi Dây, Mạch Hàn Perfboard 7×9 cm &amp; Sơ Đồ Chân — Cargo V3</h1>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          Đồng bộ 100% khung SOLIDWORKS 30×22 cm · ESP32-S3 N16R8 (25/25 GPIO sạch) · Dual-3S Star-GND
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs font-mono">
+        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]">I2C0: GPIO 8/9</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]">I2C1: GPIO 39/40</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]">SPI2: 10/11/12/13</span>
+      </div>
+    </div>
+
+    <!-- Main Tabs -->
+    <div class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--border)]" id="mainTabs">
+      <button data-tab="power" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+        1. Cây Nguồn Dual-3S &amp; Star-GND
+      </button>
+      <button data-tab="perfboard" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+        2. Bản Đồ Hàn Perfboard 7×9 cm
+      </button>
+      <button data-tab="clusters" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+        3. Sơ Đồ Chân 10 Cụm
+      </button>
+      <button data-tab="checklist" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+        4. Checklist 10 Bước An Toàn
+      </button>
+    </div>
+
+    <!-- TAB 1: DUAL-3S POWER & STAR-GND -->
+    <section id="tab-power" class="tab-panel space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">Sơ đồ khối phân phối nguồn Dual-3S (Cách ly hoàn toàn 2 rail 5V · Nối chung 1 điểm Star-GND)</h2>
+          <span class="text-xs px-2 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)] font-semibold">BẮT BUỘC RÚT JUMPER 5V-EN TRÊN 2× L298N</span>
+        </div>
+        <div class="w-full overflow-x-auto">
+          <svg viewBox="0 0 980 430" class="w-full min-w-[740px] h-auto" role="img" aria-label="Sơ đồ nguồn Dual-3S Star-GND">
+            <defs>
+              <marker id="arrRed" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                <polygon points="0 0, 8 3, 0 6" fill="#ef4444"/>
+              </marker>
+              <marker id="arrOrg" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                <polygon points="0 0, 8 3, 0 6" fill="#f59e0b"/>
+              </marker>
+              <marker id="arrBlu" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                <polygon points="0 0, 8 3, 0 6" fill="#38bdf8"/>
+              </marker>
+              <marker id="arrBlk" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                <polygon points="0 0, 8 3, 0 6" fill="#94a3b8"/>
+              </marker>
+            </defs>
+
+            <!-- PIN 1 LANE -->
+            <rect x="12" y="14" width="956" height="196" rx="12" fill="none" stroke="#ef4444" stroke-opacity="0.35" stroke-dasharray="6 4"/>
+            <text x="26" y="34" font-size="12" font-weight="700" fill="#ef4444">NHÁNH PIN #1 — ĐỘNG LỰC &amp; NGOẠI VI (Ovonic 3S 4000mAh · Gầm Trái)</text>
+
+            <rect x="24" y="48" width="136" height="58" rx="8" fill="#7f1d1d" fill-opacity="0.22" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="92" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Pin 3S #1 (XT60)</text>
+            <text x="92" y="88" text-anchor="middle" font-size="12" fill="currentColor">11.1–12.6V · 18AWG</text>
+
+            <rect x="188" y="48" width="132" height="58" rx="8" fill="#78350f" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="254" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">DPST 20A (Cực 1)</text>
+            <text x="254" y="88" text-anchor="middle" font-size="12" fill="currentColor">+ Cầu chì 15A</text>
+
+            <rect x="354" y="44" width="220" height="56" rx="8" fill="#991b1b" fill-opacity="0.2" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="464" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">2× Tụ 1000µF/25V → 2× L298N</text>
+            <text x="464" y="83" text-anchor="middle" font-size="12" fill="#ef4444">BỎ QUA INA219 · RÚT 5V-EN!</text>
+
+            <rect x="612" y="44" width="338" height="56" rx="8" fill="#1e293b" fill-opacity="0.3" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="781" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">4× Motor JGB37-520 (Đỉnh 8–12A)</text>
+            <text x="781" y="83" text-anchor="middle" font-size="12" fill="currentColor">L298N #1 (Trái) · L298N #2 (Phải)</text>
+
+            <rect x="354" y="122" width="150" height="68" rx="8" fill="#0e7490" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="429" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">INA219 (0x40)</text>
+            <text x="429" y="164" text-anchor="middle" font-size="12" fill="currentColor">Đo áp Pin #1 +</text>
+            <text x="429" y="180" text-anchor="middle" font-size="12" fill="currentColor">Dòng logic &lt;2.5A</text>
+
+            <rect x="530" y="122" width="174" height="68" rx="8" fill="#92400e" fill-opacity="0.2" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="617" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">UBEC #2 (5.00V/5A)</text>
+            <text x="617" y="162" text-anchor="middle" font-size="12" fill="currentColor">5V: L298N logic, TFT,</text>
+            <text x="617" y="179" text-anchor="middle" font-size="12" fill="currentColor">GPS, HC-SR04, 2×LED</text>
+
+            <rect x="730" y="122" width="220" height="68" rx="8" fill="#14532d" fill-opacity="0.22" stroke="#22c55e" stroke-width="1.5"/>
+            <text x="840" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Buck 3.30V + PTC + TVS</text>
+            <text x="840" y="162" text-anchor="middle" font-size="12" fill="currentColor">3.30V sạch: BMM150, MPU,</text>
+            <text x="840" y="179" text-anchor="middle" font-size="12" fill="currentColor">PCF, 3×VL53, 2×Encoder</text>
+
+            <line x1="160" y1="77" x2="186" y2="77" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrRed)"/>
+            <line x1="320" y1="72" x2="352" y2="72" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrRed)"/>
+            <line x1="574" y1="72" x2="610" y2="72" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrRed)"/>
+            <path d="M 335 72 L 335 156 L 352 156" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrOrg)"/>
+            <line x1="504" y1="156" x2="528" y2="156" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrOrg)"/>
+            <line x1="704" y1="156" x2="728" y2="156" stroke="#22c55e" stroke-width="2" marker-end="url(#arrBlu)"/>
+
+            <!-- PIN 2 LANE -->
+            <rect x="12" y="226" width="956" height="122" rx="12" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-dasharray="6 4"/>
+            <text x="26" y="246" font-size="12" font-weight="700" fill="#38bdf8">NHÁNH PIN #2 — TÍNH TOÁN SẠCH (Ovonic 3S 4000mAh · Gầm Phải · CÁCH LY RAIL 5V VỚI PIN #1)</text>
+
+            <rect x="24" y="262" width="136" height="66" rx="8" fill="#0c4a6e" fill-opacity="0.22" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="92" y="286" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Pin 3S #2 (XT60)</text>
+            <text x="92" y="304" text-anchor="middle" font-size="12" fill="currentColor">+ Còi báo cạn LiPo</text>
+            <text x="92" y="320" text-anchor="middle" font-size="12" fill="currentColor">(cổng cân bằng 4P)</text>
+
+            <rect x="188" y="262" width="132" height="66" rx="8" fill="#78350f" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="254" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">DPST 20A (Cực 2)</text>
+            <text x="254" y="308" text-anchor="middle" font-size="12" fill="currentColor">+ Cầu chì 10A</text>
+
+            <rect x="354" y="262" width="170" height="66" rx="8" fill="#0e7490" fill-opacity="0.22" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="439" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">UBEC #1 (5.00V/5A)</text>
+            <text x="439" y="308" text-anchor="middle" font-size="12" fill="currentColor">18AWG → Jack USB-C</text>
+
+            <rect x="556" y="262" width="180" height="66" rx="8" fill="#1e3a8a" fill-opacity="0.22" stroke="#60a5fa" stroke-width="1.5"/>
+            <text x="646" y="286" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Raspberry Pi 4B</text>
+            <text x="646" y="304" text-anchor="middle" font-size="12" fill="currentColor">+ LiDAR LD19 (USB)</text>
+            <text x="646" y="320" text-anchor="middle" font-size="12" fill="currentColor">Đỉnh ~2.6A</text>
+
+            <rect x="764" y="262" width="186" height="66" rx="8" fill="#3b0764" fill-opacity="0.22" stroke="#a855f7" stroke-width="1.5"/>
+            <text x="857" y="286" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">ESP32-S3 N16R8</text>
+            <text x="857" y="304" text-anchor="middle" font-size="12" fill="currentColor">Cáp USB-A→C 20cm</text>
+            <text x="857" y="320" text-anchor="middle" font-size="12" fill="#f59e0b">KHÔNG nối 5V sang Pin#1!</text>
+
+            <line x1="160" y1="295" x2="186" y2="295" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrBlu)"/>
+            <line x1="320" y1="295" x2="352" y2="295" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrBlu)"/>
+            <line x1="524" y1="295" x2="554" y2="295" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrBlu)"/>
+            <line x1="736" y1="295" x2="762" y2="295" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrBlu)"/>
+
+            <!-- STAR GND BAR -->
+            <rect x="170" y="366" width="640" height="48" rx="10" fill="#334155" fill-opacity="0.35" stroke="#94a3b8" stroke-width="2"/>
+            <text x="490" y="388" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">DOMINO THANH ĐỒNG STAR-GND (TB-1508 · Tầng 1 · X = -75, Z = 0)</text>
+            <text x="490" y="405" text-anchor="middle" font-size="12" fill="currentColor">Gom chung đúng 1 điểm: Âm Pin #1 · Âm Pin #2 · GND 2×L298N (18AWG) · GND UBEC #1/#2 · GND Perfboard T2 (18AWG)</text>
+            <line x1="254" y1="328" x2="254" y2="364" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrBlk)"/>
+            <line x1="464" y1="210" x2="464" y2="364" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrBlk)"/>
+            <line x1="646" y1="328" x2="646" y2="364" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrBlk)"/>
+          </svg>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold text-[var(--error)] mb-1">1. Tách tuyệt đối 2 Rail 5V</div>
+            <p class="text-[var(--muted-foreground)]">UBEC #1 nuôi RPi + LiDAR + ESP32 (qua USB). UBEC #2 nuôi ngoại vi &amp; L298N logic. Không bao giờ nối chân 5V của ESP32 với 5V UBEC #2.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold text-[var(--warning)] mb-1">2. Bảo vệ BMM150 &amp; HC-SR04</div>
+            <p class="text-[var(--muted-foreground)]">BMM150 chịu tối đa 3.6V → dùng Buck 3.30V cố định + PTC 500mA + TVS 3.6V. Chân ECHO HC-SR04 (5V) qua cầu 1kΩ/2kΩ → 3.33V vào GPIO 14.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold text-[var(--success)] mb-1">3. Dịch mức NeoPixel 74AHCT125</div>
+            <p class="text-[var(--muted-foreground)]">ESP32 xuất 3.3V (GPIO 38 &amp; 21) đi qua 2 kênh 74AHCT125 (cấp VCC=5V, OE=GND) + trở 330Ω nối tiếp ra DIN 2 thanh NeoPixel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PERFBOARD 7x9 CM SOLDERING MAP -->
+    <section id="tab-perfboard" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">Bản đồ bố trí &amp; đi dây hàn mặt dưới — Perfboard 7×9 cm (30 cột × 24 hàng · bước 2.54 mm)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Bấm lọc từng rail dây để soi đường hàn đồng mặt dưới (màu dây đồng bộ bảng đấu nối).</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs" id="railFilters">
+            <button data-rail="all" class="rail-btn px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Tất cả dây</button>
+            <button data-rail="p5v" class="rail-btn px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)]">5V (Đỏ)</button>
+            <button data-rail="p33" class="rail-btn px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)]">3.3V (Cam)</button>
+            <button data-rail="gnd" class="rail-btn px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)]">GND (Xám)</button>
+            <button data-rail="i2c" class="rail-btn px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)]">I2C0/1 (Lục)</button>
+            <button data-rail="spi" class="rail-btn px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)]">SPI/PWM (Lam)</button>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <svg id="perfSvg" viewBox="0 0 920 620" class="w-full min-w-[740px] h-auto" role="img" aria-label="Bản đồ hàn Perfboard 7x9 cm">
+            <!-- Board FR4 outline (90x70mm scaled 9.6x -> 864x560) -->
+            <rect x="28" y="26" width="864" height="568" rx="14" fill="#14532d" fill-opacity="0.22" stroke="#22c55e" stroke-width="2"/>
+            <!-- 4x M2 Corner Standoff Mounting Holes -->
+            <circle cx="52" cy="50" r="9" fill="none" stroke="#eab308" stroke-width="2.5"/>
+            <circle cx="868" cy="50" r="9" fill="none" stroke="#eab308" stroke-width="2.5"/>
+            <circle cx="52" cy="570" r="9" fill="none" stroke="#eab308" stroke-width="2.5"/>
+            <circle cx="868" cy="570" r="9" fill="none" stroke="#eab308" stroke-width="2.5"/>
+            <text x="68" y="54" font-size="12" fill="#eab308">M2 TFF (1)</text>
+            <text x="790" y="54" font-size="12" fill="#eab308">M2 TFF (2)</text>
+
+            <!-- Grid helper dots (simplified clean visual grid) -->
+            <g opacity="0.22" fill="#94a3b8" id="perfDots"></g>
+
+            <!-- BOTTOM SOLDER BUS TRACKS -->
+            <g class="rail-layer" data-rail="gnd">
+              <line x1="70" y1="300" x2="850" y2="300" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10 4"/>
+              <line x1="470" y1="90" x2="470" y2="545" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 4"/>
+              <text x="72" y="294" font-size="12" font-weight="700" fill="#94a3b8">TRỤC STAR-GND CHÍNH (Dây đồng trần 20AWG thiếc dày)</text>
+            </g>
+            <g class="rail-layer" data-rail="p5v">
+              <polyline points="820,460 820,335 420,335 420,380" fill="none" stroke="#ef4444" stroke-width="3.5"/>
+              <line x1="420" y1="335" x2="180" y2="335" stroke="#ef4444" stroke-width="3.5"/>
+              <text x="530" y="328" font-size="12" font-weight="700" fill="#ef4444">RAIL 5.0V UBEC #2 (Đỏ · Cách ly USB ESP32)</text>
+            </g>
+            <g class="rail-layer" data-rail="p33">
+              <polyline points="200,455 310,455 310,360 660,360 660,165" fill="none" stroke="#f59e0b" stroke-width="3"/>
+              <text x="320" y="354" font-size="12" font-weight="700" fill="#f59e0b">RAIL 3.30V SẠCH (Sau Buck 3.3V + PTC + TVS)</text>
+            </g>
+            <g class="rail-layer" data-rail="i2c">
+              <polyline points="230,245 230,275 565,275 565,175" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+              <polyline points="230,275 730,275 730,175" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+              <polyline points="355,245 355,530 430,530" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <text x="568" y="269" font-size="12" font-weight="700" fill="#22c55e">I2C0 (GPIO 8/9) → MPU + INA + BMM150</text>
+            </g>
+            <g class="rail-layer" data-rail="spi">
+              <polyline points="175,245 175,535 120,535" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+              <polyline points="290,245 290,535 280,535" fill="none" stroke="#60a5fa" stroke-width="2.5"/>
+              <text x="72" y="512" font-size="12" font-weight="700" fill="#38bdf8">SPI2 (10-13) → Rào 7P TFT | PWM (4-7,15-16) → Rào 8P L298N</text>
+            </g>
+
+            <!-- COMPONENTS (TOP SILKSCREEN) -->
+            <!-- ESP32-S3 N16R8 on 2x20P/22P Female Headers -->
+            <rect x="75" y="74" width="380" height="172" rx="8" fill="#1e293b" fill-opacity="0.88" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="85" y="84" width="360" height="16" rx="3" fill="#0f172a" stroke="#eab308"/>
+            <rect x="85" y="220" width="360" height="16" rx="3" fill="#0f172a" stroke="#eab308"/>
+            <text x="265" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="#f8fafc">ESP32-S3 N16R8 DevKitC-1</text>
+            <text x="265" y="168" text-anchor="middle" font-size="12" fill="#38bdf8">Cắm 2× Rào cái đứng 22P/20P (Cột 3–24, Hàng 3–13)</text>
+            <text x="265" y="188" text-anchor="middle" font-size="12" fill="#94a3b8">USB-C hướng ra mép trái (cáp 20cm → RPi 4B)</text>
+
+            <!-- MPU6500 (10P Female Header) -->
+            <rect x="505" y="76" width="125" height="100" rx="8" fill="#1e3a8a" fill-opacity="0.7" stroke="#60a5fa" stroke-width="2"/>
+            <text x="567" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">MPU6500</text>
+            <text x="567" y="138" text-anchor="middle" font-size="12" fill="#bfdbfe">Rào cái 10P</text>
+            <text x="567" y="156" text-anchor="middle" font-size="12" fill="#93c5fd">I2C0 · 0x68</text>
+
+            <!-- INA219 (6P Female Header + KF301-2P) -->
+            <rect x="652" y="76" width="196" height="100" rx="8" fill="#3b0764" fill-opacity="0.75" stroke="#c084fc" stroke-width="2"/>
+            <text x="750" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">INA219 (0x40)</text>
+            <text x="750" y="134" text-anchor="middle" font-size="12" fill="#e9d5ff">Rào cái 6P + Domino KF301-2P</text>
+            <text x="750" y="154" text-anchor="middle" font-size="12" fill="#f59e0b">Đo nhánh Logic Pin #1 (&lt;2.5A)</text>
+
+            <!-- Buck 3.30V Fixed + PTC + TVS -->
+            <rect x="75" y="380" width="180" height="100" rx="8" fill="#7c2d12" fill-opacity="0.7" stroke="#fb923c" stroke-width="2"/>
+            <text x="165" y="416" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">Buck 3.30V Cố Định</text>
+            <text x="165" y="436" text-anchor="middle" font-size="12" fill="#fed7aa">IN: 5.0V UBEC #2</text>
+            <text x="165" y="456" text-anchor="middle" font-size="12" fill="#fde047">+ PTC 500mA + TVS 3.6V</text>
+
+            <!-- IC 74AHCT125 (DIP-14) + 2x 330R -->
+            <rect x="278" y="380" width="180" height="100" rx="8" fill="#0f172a" fill-opacity="0.9" stroke="#22c55e" stroke-width="2"/>
+            <text x="368" y="416" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">IC 74AHCT125 (DIP-14)</text>
+            <text x="368" y="436" text-anchor="middle" font-size="12" fill="#86efac">Dịch mức 3.3V → 5.0V</text>
+            <text x="368" y="456" text-anchor="middle" font-size="12" fill="#cbd5e1">+ 2× Trở 330Ω (GPIO 38, 21)</text>
+
+            <!-- Buzzer + S8050 + HC-SR04 1k/2k divider -->
+            <rect x="480" y="380" width="210" height="100" rx="8" fill="#1e293b" fill-opacity="0.88" stroke="#f59e0b" stroke-width="2"/>
+            <text x="585" y="412" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">Còi 5V + S8050 + Cầu 1k/2k</text>
+            <text x="585" y="434" text-anchor="middle" font-size="12" fill="#fde68a">GPIO 48 → 1kΩ → B(S8050)</text>
+            <text x="585" y="456" text-anchor="middle" font-size="12" fill="#fca5a5">ECHO 5V → 1kΩ/2kΩ → GPIO 14</text>
+
+            <!-- Domino Power Input Block -->
+            <rect x="712" y="380" width="150" height="100" rx="8" fill="#065f46" fill-opacity="0.78" stroke="#34d399" stroke-width="2"/>
+            <text x="787" y="416" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">Domino KF301</text>
+            <text x="787" y="436" text-anchor="middle" font-size="12" fill="#a7f3d0">5V UBEC #2 · GND</text>
+            <text x="787" y="456" text-anchor="middle" font-size="12" fill="#6ee7b7">Tụ 470µF/10V lọc rail</text>
+
+            <!-- 11 Peripheral Pin Headers Strip along Bottom Edge -->
+            <rect x="72" y="520" width="790" height="44" rx="8" fill="#0f172a" fill-opacity="0.92" stroke="#eab308" stroke-width="2"/>
+            <text x="467" y="540" text-anchor="middle" font-size="12" font-weight="700" fill="#fde047">11 DÃY RÀO ĐỰC NGOẠI VI (BƯỚC 2.54 mm · MÉP DƯỚI PERFBOARD)</text>
+            <text x="467" y="556" text-anchor="middle" font-size="12" fill="#cbd5e1">7P(TFT) · 8P(2×L298N) · 4P(I2C1 Mũi) · 4P(HC-SR04) · 4P(GPS) · 4P(BMM150) · 5P×2(Enc L/R) · 3P(LED F) · 5P(LED R) · 8P(Nguồn)</text>
+          </svg>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold mb-1">Thứ tự hàn mạch chuẩn (không cấn mỏ hàn)</div>
+            <ol class="list-decimal list-inside space-y-1 text-[var(--muted-foreground)]">
+              <li>Hàn trước linh kiện thấp: điện trở (`1kΩ, 2kΩ, 330Ω`), đi-ốt TVS, PTC, đế IC DIP-14 (`74AHCT125`).</li>
+              <li>Hàn rào cái đứng (`2×22P` ESP32, `10P` MPU6500, `6P` INA219) và 11 dãy rào đực ngoại vi ở mép dưới.</li>
+              <li>Hàn Domino cầu đấu `KF301`, transistor `S8050`, tụ lọc `470µF`, còi `Buzzer`, module `Buck 3.30V`.</li>
+              <li>Chạy đường dây đồng trục `Star-GND` và `5V/3.3V` (dây 20–22 AWG), cuối cùng đi dây tín hiệu I2C/SPI/PWM.</li>
+            </ol>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold mb-1">Quy ước màu dây khuyến nghị (tránh cắm ngược)</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--error)]">Đỏ (18AWG / 22AWG)</strong>: +3S (11.1–12.6V) &amp; +5.0V UBEC</li>
+              <li><strong class="text-[var(--warning)]">Cam (22AWG)</strong>: +3.30V sạch (chỉ lấy sau Buck 3.30V cố định)</li>
+              <li><strong class="text-[var(--foreground)]">Đen (18AWG / 22AWG)</strong>: GND / Star-GND</li>
+              <li><strong class="text-[var(--success)]">Xanh lá / Vàng</strong>: SDA / SCL (`I2C0`, `I2C1`) &amp; TX / RX (`GPS`)</li>
+              <li><strong class="text-[var(--primary)]">Xanh dương / Tím</strong>: SPI2 (`TFT`) &amp; PWM/IN (`L298N`)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 10 CLUSTER PINOUT CARDS -->
+    <section id="tab-clusters" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap gap-1.5 text-xs" id="clusterFilters">
+        <button data-cat="all" class="cat-btn px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Tất cả (10 cụm)</button>
+        <button data-cat="power" class="cat-btn px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">Nguồn &amp; Domino</button>
+        <button data-cat="drive" class="cat-btn px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">Motor &amp; Encoder</button>
+        <button data-cat="sensors" class="cat-btn px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">Cảm biến I2C/UART/US</button>
+        <button data-cat="ui" class="cat-btn px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">TFT · NeoPixel · Buzzer</button>
+      </div>
+      <div id="clusterGrid" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 4: 10-STEP PRE-POWER SAFETY CHECKLIST -->
+    <section id="tab-checklist" class="tab-panel hidden">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold">Checklist 10 bước kiểm tra Nguội / Nóng trước khi cấp nguồn thật</h2>
+          <span id="checkProgress" class="text-xs font-mono px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)]">0 / 10</span>
+        </div>
+        <div id="checkListWrap" class="space-y-2 text-xs"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const CLUSTERS = [
+      {
+        cat: "power", title: "Cụm 1 · Trạm Nguồn Đuôi T1 & Domino Star-GND", badge: "Tầng 1 (X=-106..-71)",
+        note: "Công tắc đôi DPST 20A đóng cắt đồng thời Pin #1 (15A) và Pin #2 (10A).",
+        rows: [
+          ["Pin #1 (+)", "DPST Cực 1 → Cầu chì 15A", "18 AWG Đỏ → 2×Tụ 1000µF → 2×L298N +12V & INA219"],
+          ["Pin #2 (+)", "DPST Cực 2 → Cầu chì 10A", "18 AWG Đỏ → UBEC #1 IN+ (5V nuôi RPi 4B)"],
+          ["Âm Pin #1/#2", "Domino TB-1508 Star-GND", "18 AWG Đen (bấm cos Y SV1.25-3) gom 1 điểm duy nhất"],
+          ["UBEC #2 OUT", "Domino KF301-2P Perfboard", "5.00V chuẩn → Rail 5V ngoại vi + IN Buck 3.30V"]
+        ]
+      },
+      {
+        cat: "drive", title: "Cụm 2 · Động lực 2× L298N & 4× Motor JGB37-520", badge: "6 GPIO · RÚT 5V-EN!",
+        note: "Mỗi L298N lái 1 bên (2 motor mắc song song/đồng bộ), RÚT bỏ jumper 5V-EN trên cả 2 mạch.",
+        rows: [
+          ["L298N #1 (Trái)", "ENA+ENB / IN1+IN3 / IN2+IN4", "GPIO 4 (PWM 20kHz) / GPIO 5 / GPIO 6"],
+          ["L298N #2 (Phải)", "ENA+ENB / IN1+IN3 / IN2+IN4", "GPIO 7 (PWM 20kHz) / GPIO 15 / GPIO 16"],
+          ["L298N +5V / GND", "UBEC #2 (5.0V) / Star-GND", "22 AWG Đỏ (logic) + 18 AWG Đen về thẳng Star-GND"],
+          ["OUT1..4", "4× Motor JGB37-520", "18 AWG qua jack XH2.54/Domino (đảo dây nếu quay ngược)"]
+        ]
+      },
+      {
+        cat: "drive", title: "Cụm 3 · 2× Encoder Bánh Sau (JGB37-520)", badge: "4 GPIO · 3.30V",
+        note: "Cấp nguồn 3.30V sạch (KHÔNG cấp 5V để bảo vệ ngõ vào ESP32-S3).",
+        rows: [
+          ["Encoder Trái (Sau)", "VCC / GND / C1(A) / C2(B)", "3.30V / GND / GPIO 1 / GPIO 2 (Rào 5P #1)"],
+          ["Encoder Phải (Sau)", "VCC / GND / C1(A) / C2(B)", "3.30V / GND / GPIO 41 / GPIO 42 (Rào 5P #2)"]
+        ]
+      },
+      {
+        cat: "power", title: "Cụm 4 · Tính toán RPi 4B ↔ LiDAR LD19 ↔ ESP32-S3", badge: "Tầng 2 · USB",
+        note: "ESP32-S3 chỉ lấy nguồn từ cáp USB nối RPi 4B (hoặc sạc rời khi test), KHÔNG nối 5V sang UBEC #2.",
+        rows: [
+          ["UBEC #1 (5.0V/5A)", "Cổng USB-C nguồn RPi 4B", "Dây 18 AWG ngắn, jack USB-C đực chịu tải 5A"],
+          ["RPi 4B USB 3.0", "LiDAR LD19 (UART-USB)", "Cáp USB theo LiDAR (T2 X=+12 mm)"],
+          ["RPi 4B USB 2.0", "ESP32-S3 cổng USB-C", "Cáp USB-A→C 20 cm (cách nhau chỉ 19.5 mm)"]
+        ]
+      },
+      {
+        cat: "sensors", title: "Cụm 5 · Bus I2C0 Nội bộ T2 & Đuôi T3 (400 kHz)", badge: "GPIO 8 / 9 · 3.30V",
+        note: "Dùng chung SDA=GPIO 8, SCL=GPIO 9; cáp lên BMM150 Tầng 3 xoắn đôi chống nhiễu.",
+        rows: [
+          ["MPU6500 (T2)", "VCC / GND / SDA / SCL / AD0", "3.30V / GND / GPIO 8 / GPIO 9 / GND → 0x68"],
+          ["INA219 (T2)", "VCC / GND / SDA / SCL / VIN±", "3.30V / GND / GPIO 8 / GPIO 9 → 0x40 (đo nhánh logic)"],
+          ["BMM150 (T3 Đuôi)", "VCC / GND / SDA / SCL / CSB+SDO", "3.30V (TVS 3.6V!) / GND / GPIO 8 / GPIO 9 → 0x13"]
+        ]
+      },
+      {
+        cat: "sensors", title: "Cụm 6 · Bus I2C1 Cản Mũi: PCF8574 + 3× VL53L0X", badge: "GPIO 39 / 40 · 3.30V",
+        note: "PCF8574 (0x20) điều khiển tuần tự XSHUT P0/P1/P2 để gán 0x30 / 0x31 / 0x32 không trùng địa chỉ.",
+        rows: [
+          ["PCF8574 (0x20)", "VCC / GND / SDA / SCL", "3.30V / GND / GPIO 39 / GPIO 40 (A0=A1=A2=GND)"],
+          ["VL53L0X Trái (-45°)", "XSHUT → PCF8574 P0", "3.30V / GND / SDA1 / SCL1 → Địa chỉ 0x30"],
+          ["VL53L0X Giữa (0°)", "XSHUT → PCF8574 P1", "3.30V / GND / SDA1 / SCL1 → Địa chỉ 0x31"],
+          ["VL53L0X Phải (+45°)", "XSHUT → PCF8574 P2", "3.30V / GND / SDA1 / SCL1 → Địa chỉ 0x32"]
+        ]
+      },
+      {
+        cat: "sensors", title: "Cụm 7 · Siêu âm HC-SR04 (Bắt buộc Cầu Phân Áp)", badge: "GPIO 47 / 14 · 5V→3.3V",
+        note: "Chân ECHO xuất 5.0V — bắt buộc qua 1kΩ nối tiếp + 2kΩ xuống GND để hạ còn 3.33V.",
+        rows: [
+          ["HC-SR04 VCC / GND", "Rail 5.0V UBEC #2 / GND", "Rào 4P #1 trên Perfboard"],
+          ["HC-SR04 TRIG", "GPIO 47 (Output 3.3V)", "Đủ mức kích HIGH của HC-SR04"],
+          ["HC-SR04 ECHO", "1kΩ → [GPIO 14] → 2kΩ → GND", "V_out = 5.0 × 2/(1+2) = 3.33 V (an toàn tuyệt đối)"]
+        ]
+      },
+      {
+        cat: "sensors", title: "Cụm 8 · GPS u-blox NEO-M8N (UART1)", badge: "GPIO 17 / 18 · Đuôi T3",
+        note: "Đặt trên giá phi từ đuôi Tầng 3 xoay ngang 90°, thoáng trời 100%.",
+        rows: [
+          ["GPS VCC / GND", "5.0V UBEC #2 / GND", "Module có ổn áp 3.3V nội trên mạch"],
+          ["GPS RXD", "GPIO 17 (ESP TX1)", "Mức logic 3.3V native, 9600 baud"],
+          ["GPS TXD", "GPIO 18 (ESP RX1)", "NMEA → TinyGPSPlus"]
+        ]
+      },
+      {
+        cat: "ui", title: "Cụm 9 · Màn hình TFT 3.2\" ILI9341 (SPI2 40 MHz)", badge: "GPIO 10-13 + PCF P3/P4",
+        note: "Lắp nằm ngang góc 24° ở mũi Tầng 2, hiển thị địa chỉ MAC, WiFi, pin và vật cản.",
+        rows: [
+          ["TFT VCC / GND", "5.0V UBEC #2 / GND", "Board TFT có IC ổn áp 3.3V sẵn trên mạch"],
+          ["CS / MOSI / SCK / DC", "GPIO 10 / 11 / 12 / 13", "Bus FSPI IOMUX phần cứng (40 MHz)"],
+          ["TFT_RST / TFT_LED", "PCF8574 P3 / P4", "Tiết kiệm 2 chân GPIO sạch trên ESP32-S3"]
+        ]
+      },
+      {
+        cat: "ui", title: "Cụm 10 · 2× NeoPixel 8 LED (74AHCT125) & Còi Buzzer", badge: "GPIO 38, 21, 48",
+        note: "Giới hạn độ sáng tối đa 50% (brightness <= 128) để giữ dư tải cho UBEC #2.",
+        rows: [
+          ["NeoPixel Trước (8 LED)", "GPIO 38 → 74AHCT125 (1A→1Y) → 330Ω → DIN", "VCC=5.0V UBEC #2, OE1=GND"],
+          ["NeoPixel Sau (8 LED)", "GPIO 21 → 74AHCT125 (2A→2Y) → 330Ω → DIN", "VCC=5.0V UBEC #2, OE2=GND"],
+          ["Active Buzzer 5V", "GPIO 48 → 1kΩ → B(S8050), C→Buzzer(-), E→GND", "Buzzer(+) nối 5.0V UBEC #2"]
+        ]
+      }
+    ];
+
+    const CHECKS = [
+      "[Nguội] Rút toàn bộ ESP32-S3, RPi 4B, BMM150, MPU6500, INA219, 3×VL53L0X, TFT khỏi rào cái; đo thông mạch xác nhận KHÔNG chập 5V–GND, 3.3V–GND, 3S–GND.",
+      "[Nguội] Kiểm tra bằng mắt thường: cả 2 jumper 5V-EN trên 2 mạch L298N đã RÚT BỎ hoàn toàn.",
+      "[Nguội] Đo thông mạch thanh đồng Domino Star-GND tới Âm Pin #1, Âm Pin #2, GND 2×L298N, GND 2×UBEC, GND Perfboard (< 0.3 Ω).",
+      "[Nguội] Đo trở kháng giữa rail 5V UBEC #1 (RPi) và rail 5V UBEC #2 (Perfboard): bắt buộc HỞ MẠCH (OL).",
+      "[Nguội] Kiểm tra đúng vị trí cầu phân áp 1 kΩ (nối tiếp ECHO) và 2 kΩ (xuống GND) tại điểm nối vào GPIO 14.",
+      "[Nóng #1] Cắm 2 pin 3S (CHƯA cắm MCU/RPi/cảm biến), bật công tắc DPST → đo UBEC #1 & UBEC #2 phải đạt 4.95 V – 5.15 V.",
+      "[Nóng #2] Đo ngõ ra Buck 3.30V cố định trên Perfboard phải nằm trong 3.25 V – 3.35 V trước khi cắm BMM150.",
+      "[Nóng #3] Cắm ESP32-S3 chạy firmware → xác nhận màn hình TFT hiện đúng MAC (AA:BB:CC:DD:EE:FF), LED nháy & còi kêu.",
+      "[Nóng #4] Kiểm tra Serial Monitor xác nhận quét đủ I2C0 (0x68, 0x40, 0x13) và I2C1 (0x20, 0x30, 0x31, 0x32).",
+      "[Nóng #5] Kê xe cho 4 bánh quay tự do trên không, kết nối Web FastAPI bằng MAC → test tiến/lùi/xoay/E-Stop/phanh vật cản < 25 cm."
+    ];
+
+    // Draw perfboard grid dots
+    const dotsG = document.getElementById("perfDots");
+    let dotHtml = "";
+    for (let x = 76; x <= 856; x += 26) {
+      for (let y = 76; y <= 556; y += 24) {
+        dotHtml += `<circle cx="${x}" cy="${y}" r="1.6"/>`;
+      }
+    }
+    dotsG.innerHTML = dotHtml;
+
+    // Tabs switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.className = "tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]";
+        });
+        btn.className = "tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]";
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+        document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
+      });
+    });
+
+    // Rail filters on Perfboard
+    document.querySelectorAll(".rail-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".rail-btn").forEach((b) => {
+          b.className = "rail-btn px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)]";
+        });
+        btn.className = "rail-btn px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold";
+        const r = btn.dataset.rail;
+        document.querySelectorAll(".rail-layer").forEach((g) => {
+          g.style.opacity = (r === "all" || g.dataset.rail === r) ? "1" : "0.1";
+        });
+      });
+    });
+
+    // Render cluster cards
+    function renderClusters(cat) {
+      const wrap = document.getElementById("clusterGrid");
+      const items = cat === "all" ? CLUSTERS : CLUSTERS.filter((c) => c.cat === cat);
+      wrap.innerHTML = items.map((c) => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">${c.title}</h3>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">${c.badge}</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">${c.note}</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                  <th class="py-1.5 pr-2">Chân / Module</th>
+                  <th class="py-1.5 pr-2">Kết nối tới</th>
+                  <th class="py-1.5">Ghi chú kỹ thuật</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${c.rows.map((r) => `
+                  <tr class="border-b border-[var(--border)]/50">
+                    <td class="py-1.5 pr-2 font-mono font-semibold">${r[0]}</td>
+                    <td class="py-1.5 pr-2 font-mono text-[var(--primary)]">${r[1]}</td>
+                    <td class="py-1.5 text-[var(--muted-foreground)]">${r[2]}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `).join("");
+    }
+    renderClusters("all");
+
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach((b) => {
+          b.className = "cat-btn px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)]";
+        });
+        btn.className = "cat-btn px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold";
+        renderClusters(btn.dataset.cat);
+      });
+    });
+
+    // Render interactive checklist
+    const clWrap = document.getElementById("checkListWrap");
+    clWrap.innerHTML = CHECKS.map((txt, idx) => `
+      <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] cursor-pointer">
+        <input type="checkbox" class="chk-item mt-0.5 accent-[var(--primary)]" />
+        <span><strong>#${idx + 1}.</strong> ${txt}</span>
+      </label>
+    `).join("");
+    clWrap.addEventListener("change", () => {
+      const done = clWrap.querySelectorAll(".chk-item:checked").length;
+      document.getElementById("checkProgress").textContent = `${done} / ${CHECKS.length}`;
+    });
+  </script>
+</body>
+</html>

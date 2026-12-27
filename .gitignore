@@ -1,0 +1,28 @@
+# Python / Virtualenv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*
+
+# Heavy CAD binaries (kept in separate local SolidWorks folder)
+*.SLDPRT
+*.SLDASM
+*.SLDDRW
+*.STEP
+*.step
+*.stp
+*.STL
+*.stl
+
+# Local env / secrets
+.env
+*.local

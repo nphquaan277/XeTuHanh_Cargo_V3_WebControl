@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Xe Tự Hành Cargo V3 — Điều Khiển Qua MAC ESP32-S3</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot" id="serverDot"></div>
+      <div>
+        <h1>CARGO V3 · MAC CONTROL HUD</h1>
+        <p class="subtitle">FastAPI WebSocket ↔ ESP32-S3 N16R8 (30 × 22 cm 4WD Skid-Steer)</p>
+      </div>
+    </div>
+
+    <div class="mac-bar">
+      <div class="mac-group">
+        <label for="macSelect">Xe Online (MAC)</label>
+        <select id="macSelect">
+          <option value="">-- Chưa có ESP online --</option>
+        </select>
+      </div>
+
+      <div class="mac-group">
+        <label for="macInput">Nhập tay MAC ESP32</label>
+        <div class="mac-input-row">
+          <input id="macInput" type="text" placeholder="AA:BB:CC:DD:EE:FF" maxlength="17" autocomplete="off" spellcheck="false" />
+          <button id="btnBindMac" class="btn btn-primary" type="button">Khóa MAC</button>
+        </div>
+      </div>
+
+      <div class="mac-actions">
+        <button id="btnSimToggle" class="btn btn-ghost" type="button" title="Bật/tắt ESP32-S3 ảo để test nhanh giao diện">ESP Giả lập: TẮT</button>
+        <div class="pill" id="connPill">WS: Đang kết nối...</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="hud-grid">
+    <!-- COLUMN 1: 4WD CONTROL DECK -->
+    <section class="card control-card">
+      <div class="card-head">
+        <h2>Điều khiển 4WD Skid-Steer</h2>
+        <span class="badge mono" id="activeMacBadge">MAC: CHƯA CHỌN</span>
+      </div>
+
+      <div class="joystick-wrap">
+        <canvas id="joystickCanvas" width="240" height="240" aria-label="Virtual Joystick"></canvas>
+        <div class="vec-readout mono">
+          <span>VX: <strong id="vxVal">0.00</strong></span>
+          <span>WZ: <strong id="wzVal">0.00</strong></span>
+        </div>
+      </div>
+
+      <div class="dpad-grid" aria-label="Điều khiển nhanh WASD">
+        <div></div>
+        <button class="dpad-btn" data-vx="1" data-wz="0" type="button">▲<span>W</span></button>
+        <div></div>
+        <button class="dpad-btn" data-vx="0" data-wz="1" type="button">◀<span>A</span></button>
+        <button class="dpad-btn dpad-stop" id="btnStopCenter" type="button">■<span>STOP</span></button>
+        <button class="dpad-btn" data-vx="0" data-wz="-1" type="button">▶<span>D</span></button>
+        <div></div>
+        <button class="dpad-btn" data-vx="-1" data-wz="0" type="button">▼<span>S</span></button>
+        <div></div>
+      </div>
+
+      <div class="slider-row">
+        <label for="speedSlider">Giới hạn tốc độ PWM: <strong id="speedLabel" class="mono">70%</strong></label>
+        <input id="speedSlider" type="range" min="20" max="100" step="5" value="70" />
+      </div>
+
+      <div class="safety-row">
+        <button id="btnEstop" class="btn btn-estop" type="button">E-STOP KHẨN CẤP (SPACE)</button>
+        <label class="toggle-box">
+          <input id="chkObstacleGuard" type="checkbox" checked />
+          <span>Tự phanh vật cản &lt; 25 cm</span>
+        </label>
+      </div>
+
+      <div class="aux-block">
+        <div class="aux-head">
+          <span>Đèn NeoPixel (2×8 LED · 74AHCT125)</span>
+          <button id="btnHorn" class="btn btn-amber" type="button">Còi Buzzer (H)</button>
+        </div>
+        <div class="led-modes" id="ledModeGroup">
+          <button class="chip active" data-led="headlight" type="button">Pha/Hậu</button>
+          <button class="chip" data-led="police" type="button">Cảnh sát</button>
+          <button class="chip" data-led="hazard" type="button">Hazard</button>
+          <button class="chip" data-led="rainbow" type="button">Rainbow</button>
+          <button class="chip" data-led="off" type="button">Tắt</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUMN 2: OBSTACLE RADAR & DRIVETRAIN -->
+    <section class="card telemetry-mid">
+      <div class="card-head">
+        <h2>Radar Vật Cản &amp; Truyền Động</h2>
+        <span class="badge" id="guardStatusBadge">AN TOÀN</span>
+      </div>
+
+      <div class="radar-grid">
+        <div class="sensor-box">
+          <span class="s-label">VL53L0X Trái (-45°)</span>
+          <span class="s-val mono" id="tofL">-- mm</span>
+          <div class="bar-track"><div class="bar-fill" id="barTofL"></div></div>
+        </div>
+        <div class="sensor-box">
+          <span class="s-label">VL53L0X Giữa (0°)</span>
+          <span class="s-val mono" id="tofM">-- mm</span>
+          <div class="bar-track"><div class="bar-fill" id="barTofM"></div></div>
+        </div>
+        <div class="sensor-box">
+          <span class="s-label">VL53L0X Phải (+45°)</span>
+          <span class="s-val mono" id="tofR">-- mm</span>
+          <div class="bar-track"><div class="bar-fill" id="barTofR"></div></div>
+        </div>
+        <div class="sensor-box">
+          <span class="s-label">HC-SR04 Siêu âm (0°)</span>
+          <span class="s-val mono" id="usFront">-- mm</span>
+          <div class="bar-track"><div class="bar-fill" id="barUs"></div></div>
+        </div>
+      </div>
+
+      <div class="drive-bars">
+        <h3>Phản hồi Động cơ &amp; Encoder (JGB37-520 · 111 RPM)</h3>
+        <div class="motor-row">
+          <span>Bánh Trái (L298N #1)</span>
+          <span class="mono" id="rpmL">0.0 RPM · PWM 0</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-cyan" id="barPwmL"></div></div>
+
+        <div class="motor-row" style="margin-top: 10px;">
+          <span>Bánh Phải (L298N #2)</span>
+          <span class="mono" id="rpmR">0.0 RPM · PWM 0</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-cyan" id="barPwmR"></div></div>
+      </div>
+
+      <div class="log-panel">
+        <div class="log-head">
+          <span>Nhật ký Gói tin MAC / WebSocket</span>
+          <button id="btnClearLog" class="btn-link" type="button">Xóa log</button>
+        </div>
+        <pre id="eventLog" class="mono"></pre>
+      </div>
+    </section>
+
+    <!-- COLUMN 3: POWER, IMU/COMPASS & GPS -->
+    <section class="card telemetry-right">
+      <div class="card-head">
+        <h2>Nguồn Pin 3S · IMU · GPS</h2>
+        <span class="badge mono" id="rssiBadge">RSSI -- dBm</span>
+      </div>
+
+      <div class="batt-card">
+        <div class="batt-top">
+          <div>
+            <span class="s-label">Pin #1 (INA219 · 0x40)</span>
+            <div class="batt-big mono"><span id="battV">--.--</span> <small>V</small></div>
+          </div>
+          <div class="batt-stats mono">
+            <div>Dòng: <strong id="battA">-.-- A</strong></div>
+            <div>Công suất: <strong id="battW">--.- W</strong></div>
+            <div>Mức pin: <strong id="battPct">--%</strong></div>
+          </div>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-green" id="barBatt"></div></div>
+      </div>
+
+      <div class="imu-compass-row">
+        <div class="compass-box">
+          <svg viewBox="0 0 120 120" class="compass-svg" aria-label="La bàn BMM150">
+            <circle cx="60" cy="60" r="52" class="cmp-ring" />
+            <text x="60" y="20" text-anchor="middle" class="cmp-n">N</text>
+            <text x="103" y="64" text-anchor="middle" class="cmp-dir">E</text>
+            <text x="60" y="108" text-anchor="middle" class="cmp-dir">S</text>
+            <text x="17" y="64" text-anchor="middle" class="cmp-dir">W</text>
+            <g id="compassNeedle" transform="rotate(0 60 60)">
+              <polygon points="60,22 54,60 66,60" fill="#ef4444" />
+              <polygon points="60,98 54,60 66,60" fill="#94a3b8" />
+              <circle cx="60" cy="60" r="4" fill="#f8fafc" />
+            </g>
+          </svg>
+          <div class="mono cmp-deg">BMM150: <strong id="headingDeg">0.0°</strong></div>
+        </div>
+
+        <div class="imu-box">
+          <h3>IMU MPU6500 (0x68)</h3>
+          <div class="kv mono"><span>Pitch</span><strong id="pitchDeg">0.0°</strong></div>
+          <div class="kv mono"><span>Roll</span><strong id="rollDeg">0.0°</strong></div>
+          <div class="kv mono"><span>Yaw</span><strong id="yawDeg">0.0°</strong></div>
+          <div class="kv mono"><span>Watchdog</span><strong id="wdStatus">OK</strong></div>
+        </div>
+      </div>
+
+      <div class="gps-card">
+        <div class="gps-head">
+          <h3>GPS NEO-M8N (UART1)</h3>
+          <span class="badge" id="gpsFixBadge">NO FIX</span>
+        </div>
+        <div class="kv mono"><span>Vệ tinh (Sats)</span><strong id="gpsSats">0</strong></div>
+        <div class="kv mono"><span>Vĩ độ (Lat)</span><strong id="gpsLat">--</strong></div>
+        <div class="kv mono"><span>Kinh độ (Lon)</span><strong id="gpsLon">--</strong></div>
+        <div class="kv mono"><span>Tốc độ</span><strong id="gpsSpeed">0.0 km/h</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/joystick.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
