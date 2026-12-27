@@ -17,12 +17,13 @@
 7. `TinyGPSPlus` (by **Mikal Hart**)
 
 ## 3. Cấu hình trước khi nạp
-Mở file `CargoV3_ESP32S3_MAC.ino` và sửa 4 dòng cấu hình đầu file:
+Mở file `CargoV3_ESP32S3_MAC.ino` và sửa thông tin WiFi ở đầu file (server Render public đã cấu hình sẵn):
 ```cpp
 static const char* WIFI_SSID      = "TEN_WIFI_CUA_BAN";
 static const char* WIFI_PASSWORD  = "MAT_KHAU_WIFI";
-static const char* SERVER_HOST    = "192.168.1.100"; // IP máy chạy FastAPI hoặc domain Render
-static const uint16_t SERVER_PORT = 8000;            // 443 nếu dùng wss:// (SERVER_USE_SSL = true)
+static const char* SERVER_HOST    = "xetuhanh-cargo-v3-webcontrol.onrender.com";
+static const uint16_t SERVER_PORT = 443;
+static const bool  SERVER_USE_SSL = true;
 ```
 
 Sau khi nạp, mở **Serial Monitor (`115200 baud`)** hoặc nhìn trực tiếp lên màn hình **TFT 3.2"** để xem địa chỉ **MAC thật** (`AA:BB:CC:DD:EE:FF`) của ESP32-S3 — nhập đúng MAC này vào Web Dashboard để khóa và điều khiển xe.

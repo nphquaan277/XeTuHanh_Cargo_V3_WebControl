@@ -40,10 +40,11 @@ using namespace CargoV3Pins;
 static const char* WIFI_SSID     = "YOUR_WIFI_SSID";
 static const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
 
-// FastAPI Backend host (LAN IP like "192.168.1.100" or cloud domain like "cargo-v3.onrender.com")
-static const char* SERVER_HOST   = "192.168.1.100";
-static const uint16_t SERVER_PORT = 8000;
-static const bool  SERVER_USE_SSL = false;          // Set true if using wss:// (port 443)
+// FastAPI Backend host — mặc định trỏ thẳng về server Render public (WSS 443).
+// Nếu chạy LAN cục bộ: đổi SERVER_HOST = "192.168.1.xxx", SERVER_PORT = 8000, SERVER_USE_SSL = false.
+static const char* SERVER_HOST   = "xetuhanh-cargo-v3-webcontrol.onrender.com";
+static const uint16_t SERVER_PORT = 443;
+static const bool  SERVER_USE_SSL = true;           // true = wss:// (Render HTTPS), false = ws:// (LAN)
 static const char* SERVER_WS_PATH = "/ws/esp";
 static const char* ROBOT_NAME     = "CargoV3-01";
 static const char* FW_VERSION     = "3.1.0";

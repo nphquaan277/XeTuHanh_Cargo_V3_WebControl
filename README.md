@@ -1,5 +1,7 @@
 # Xe Tự Hành Cargo V3 (30 × 22 cm) — Web Điều Khiển Qua MAC ESP32-S3, Sơ Đồ Mạch Hàn, Part List & Firmware `.ino`
 
+> **Web điều khiển công khai (Render Live HTTPS/WSS):** https://xetuhanh-cargo-v3-webcontrol.onrender.com
+
 Hệ thống hoàn chỉnh cho xe robot tự hành chở hàng 4WD Skid-Steer **Cargo V3** (kích thước phủ bì **`299.5 × 219.2 × 228.5 mm`**, đồng bộ thiết kế SOLIDWORKS 2025):
 
 - **Web Control Dashboard** (`HTML5 / CSS3 / Vanilla JS`) + **Backend Python (`FastAPI` + `WebSocket`)** định tuyến lệnh điều khiển và telemetry **chính xác theo địa chỉ MAC của ESP32-S3 (`AA:BB:CC:DD:EE:FF`)**.
